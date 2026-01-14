@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendaftaran Mahasiswa Baru</title>
+
+    <style>
+        /* Mengimpor Font dari Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@300;400;500;600&display=swap');
+
+        /* Definisi variabel warna agar konsisten dan mudah diubah */
+        :root {
+            --primary-color: #722f37; /* Warna Merah Maroon (Warna Utama) */
+            --accent-color: #c5a059;  /* Warna Emas (Aksen/Tombol Edit) */
+            --bg-color: #f4f6f8;      /* Warna Background Abu-abu Muda */
+            --text-dark: #2d3436;     /* Warna Teks Utama */
+            --text-muted: #636e72;    /* Warna Teks Penjelasan */
+            --white: #ffffff;         /* Warna Putih */
+            --danger: #d63031;        /* Warna Merah (Tombol Hapus) */
+            --radius: 8px;            /* Lengkungan sudut elemen */
+            --shadow: 0 10px 30px rgba(0,0,0,0.08); /* Efek Bayangan halus */
+        }
+
+        /* Gaya dasar untuk seluruh halaman */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            background-image: linear-gradient(to bottom, #e2e6ea 0%, var(--bg-color) 100%);
+            color: var(--text-dark);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Gaya untuk kotak pembungkus konten (Card) */
+        .container {
+            width: 100%;
+            max-width: 1050px; 
+            margin: 20px auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary-color); /* Garis dekorasi di bagian atas */
+            animation: fadeIn 0.5s ease-out; /* Animasi muncul saat halaman dimuat */
+        }
+
+        /* Definisi animasi transisi halus */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gaya untuk judul utama */
+        h2 {
+            font-family: 'Merriweather', serif;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        /* Gaya untuk teks paragraf */
+        p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Jarak antar kelompok input dalam form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        /* Gaya label untuk setiap input */
+        label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* Gaya kotak input dan dropdown (select) */
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 6px;
+            border: 1px solid #dfe6e9;
+            background: #fdfdfd;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        /* Efek saat kotak input diklik (fokus) */
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(114, 47, 55, 0.1);
+        }
+
+        /* Gaya khusus untuk checkbox persetujuan */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 6px;
+            border: 1px solid #eee;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        /* Gaya tombol utama */
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 6px;
+            border: none;
+            background: var(--primary-color);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+            box-shadow: 0 4px 6px rgba(114, 47, 55, 0.2);
+        }
+
+        /* Efek saat tombol diarahkan kursor (hover) */
+        button:hover {
+            background: #5a232b;
+            transform: translateY(-2px);
+        }
+
+        /* Gaya khusus tombol bahaya/hapus */
+        .btn-danger {
+            background: white;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            width: auto;
+            box-shadow: none;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Gaya tabel riwayat pendaftaran */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Gaya header tabel */
+        th {
+            background: #f1f2f6;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #dfe6e9;
+        }
+
+        /* Gaya isi sel tabel */
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            color: var(--text-muted);
+            vertical-align: middle;
+        }
+
+        /* Pengaturan agar tampilan rapi di HP (Responsif) */
+        @media (max-width: 600px) {
+            .container { padding: 25px; margin: 10px; }
+            table { display: block; overflow-x: auto; white-space: nowrap; }
+        }
+
+        /* Kelas untuk menyembunyikan elemen */
+        .hidden { display: none; }
+    </style>
+</head>
+
+<body>
+    <!-- Halaman sambutan awal untuk calon mahasiswa baru -->
+    <div class="container" id="welcomePage">
+        <h2>Selamat Datang Calon Mahasiswa Baru👋</h2>
+        <p style="text-align:center;">Silakan masuk untuk melanjutkan pendaftaran</p>
+        <button onclick="masuk()">Masuk Ke Form</button>
+    </div>
+
+    <!-- Halaman formulir pendaftaran mahasiswa baru -->
+    <div class="container hidden" id="formPage">
+        <h2>Form Pendaftaran Mahasiswa</h2>
+
+        <!-- Formulir untuk mengumpulkan data pendaftaran -->
+        <form id="form">
+            <!-- Grup input untuk nama lengkap -->
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="nama" placeholder="Nama sesuai ijazah" required>
+            </div>
+
+            <!-- Grup input untuk NIK -->
+            <div class="form-group">
+                <label>NIK (Nomor Induk Kependudukan)</label>
+                <input type="text" id="nim" placeholder="16 digit NIK" required>
+            </div>
+
+            <!-- Grup input untuk email -->
+            <div class="form-group">
+                <label>Email Aktif</label>
+                <input type="email" id="email" placeholder="contoh@email.com" required>
+            </div>
+
+            <!-- Grup input untuk password -->
+            <div class="form-group">
+                <label>Password Akun</label>
+                <input type="password" id="password" placeholder="Minimal 8 karakter" required>
+            </div>
+
+            <!-- Grup input untuk tanggal lahir -->
+            <div class="form-group">
+                <label>Tanggal Lahir</label>
+                <input type="date" id="tgl_lahir" required>
+            </div>
+
+            <!-- Grup input untuk jenis kelamin -->
+            <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <select id="gender" required>
+                    <option value="">-- Pilih --</option>
+                    <option>Laki-laki</option>
+                    <option>Perempuan</option>
+                </select>
+            </div>
+
+            <!-- Grup input untuk pilihan jurusan -->
+            <div class="form-group">
+                <label>Pilihan Jurusan</label>
+                <select id="jurusan1" required>
+                    <option value="">-- Pilih --</option>
+                    <option>Informatika</option>
+                    <option>Sistem Informasi</option>
+                    <option>Manajemen</option>
+                    <option>DKV</option>
+                    <option>Akuntansi</option>
+                    <option>Bahasa dan Sastra</option>
+                    <option>Kelautan</option>
+                    <option>PGSD</option>
+                </select>
+            </div>
+
+            <!-- Grup input untuk kode pos -->
+            <div class="form-group">
+                <label>Kode Pos</label>
+                <input type="text" id="kodepos" maxlength="5" required>
+            </div>
+
+            <!-- Grup input untuk agama -->
+            <div class="form-group">
+                <label>Agama</label>
+                <select id="agama" required>
+                    <option value="">-- Pilih --</option>
+                    <option>Islam</option>
+                    <option>Kristen</option>
+                    <option>Katolik</option>
+                    <option>Hindu</option>
+                    <option>Buddha</option>
+                    <option>Konghucu</option>
+                </select>
+            </div>
+
+            <!-- Grup input untuk upload foto diri -->
+            <div class="form-group">
+                <label>Upload Foto Diri</label>
+                <input type="file" id="fotoDiri" accept="image/*" required>
+            </div>
+
+            <!-- Grup input untuk upload bukti pembayaran -->
+            <div class="form-group">
+                <label>Upload Bukti Pembayaran</label>
+                <input type="file" id="buktiBayar" accept="image/*" required>
+            </div>
+
+            <!-- Grup checkbox untuk persetujuan -->
+            <div class="checkbox-group">
+                <input type="checkbox" id="setuju" required>
+                <label for="setuju">Saya menyatakan bahwa data yang diisi adalah benar dan menyetujui segala persyaratan pendaftaran mahasiswa baru.</label>
+            </div>
+
+            <!-- Tombol untuk menyimpan dan mendaftar -->
+            <button type="submit">Simpan & Daftar Sekarang</button>
+        </form>
+    </div>
+
+    <!-- Halaman konfirmasi sukses setelah pendaftaran -->
+    <div class="container hidden" id="successPage">
+        <h2>✅ Data Berhasil Disimpan</h2>
+        <p style="text-align:center;">Pendaftaran Anda sedang diproses. Silakan cek email secara berkala untuk konfirmasi.</p>
+        <button onclick="toggleHistory()">Lihat Riwayat Pendaftaran</button>
+    </div>
+
+    <!-- Halaman untuk menampilkan riwayat pendaftaran -->
+    <div class="container hidden" id="historyPage">
+        <h2>Riwayat Pendaftaran</h2>
+        <!-- Tabel untuk menampilkan data pendaftaran -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>NIK</th>
+                    <th>Email</th>
+                    <th>Tgl Lahir</th>
+                    <th>Jurusan</th>
+                    <th>Foto</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="historyTable">
+                </tbody>
+        </table>
+        <!-- Tombol untuk menambah pendaftar baru -->
+        <button onclick="masuk()" style="margin-top:20px; background:#636e72;">Tambah Pendaftar Baru</button>
+    </div>
+    <script>
+        /* ============================================================
+           BAGIAN JAVASCRIPT (Logika dan Fungsi)
+           ============================================================ */
+
+        // Fungsi untuk pindah dari halaman awal ke halaman formulir
+        function masuk() {
+            welcomePage.classList.add("hidden");
+            historyPage.classList.add("hidden");
+            formPage.classList.remove("hidden");
+            successPage.classList.add("hidden");
+        }
+
+        // Fungsi untuk mengambil data dari LocalStorage (Memori Browser)
+        function getData() {
+            return JSON.parse(localStorage.getItem("dataMahasiswa")) || [];
+        }
+
+        // Fungsi untuk menyimpan data ke LocalStorage
+        function saveData(data) {
+            localStorage.setItem("dataMahasiswa", JSON.stringify(data));
+        }
+
+        // Event Listener: Berjalan saat tombol "Simpan Data" di klik
+        document.getElementById("form").addEventListener("submit", function(e) {
+            e.preventDefault(); // Mencegah halaman refresh otomatis
+
+            // Validasi: Pastikan file sudah dipilih
+            if(!fotoDiri.files[0] || !buktiBayar.files[0]) {
+                alert("Mohon lengkapi upload foto dan bukti pembayaran!");
+                return;
+            }
+
+            // FileReader digunakan untuk mengubah file gambar menjadi teks (Base64) agar bisa disimpan
+            const r1 = new FileReader();
+            const r2 = new FileReader();
+
+            r1.onload = function() {
+                r2.onload = function() {
+                    const data = getData(); // Ambil data lama
+                    // Tambahkan data baru ke dalam array
+                    data.push({
+                        nama: nama.value,
+                        nim: nim.value,
+                        email: email.value,
+                        password: password.value,
+                        tgl_lahir: tgl_lahir.value,
+                        gender: gender.value,
+                        jurusan1: jurusan1.value,
+                        kodepos: kodepos.value,
+                        agama: agama.value,
+                        foto: r1.result, // Hasil konversi gambar foto
+                        bukti: r2.result  // Hasil konversi gambar bukti
+                    });
+
+                    saveData(data); // Simpan array terbaru ke memori
+                    form.reset();   // Kosongkan isi form
+                    formPage.classList.add("hidden");       // Sembunyikan form
+                    successPage.classList.remove("hidden"); // Tampilkan halaman sukses
+                };
+                r2.readAsDataURL(buktiBayar.files[0]);
+            };
+            r1.readAsDataURL(fotoDiri.files[0]);
+        });
+
+        // Fungsi untuk menampilkan halaman riwayat pendaftaran
+        function toggleHistory() {
+            successPage.classList.add("hidden");
+            historyPage.classList.remove("hidden");
+            renderHistory(); // Panggil fungsi untuk mengisi tabel
+        }
+
+        // Fungsi untuk memasukkan data dari memori ke dalam tabel HTML
+        function renderHistory() {
+            historyTable.innerHTML = ""; // Bersihkan isi tabel terlebih dahulu
+            const data = getData();
+
+            data.forEach((m, i) => {
+                // Menambahkan baris baru ke dalam tabel
+                historyTable.innerHTML += `
+                <tr>
+                    <td>${m.nama}</td>
+                    <td>${m.nim}</td>
+                    <td>${m.email}</td>
+                    <td>${m.tgl_lahir}</td>
+                    <td>${m.jurusan1}</td>
+                    <td><img src="${m.foto}" width="40" style="border-radius:4px; height:40px; object-fit:cover;"></td>
+                    <td>
+                        <button onclick="editData(${i})" style="width:auto; padding:5px 10px; font-size:12px; background:#c5a059; margin-bottom:5px;">Edit</button>
+                        <button class="btn-danger" onclick="hapusData(${i})">Hapus</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        // Fungsi untuk menghapus data berdasarkan urutan (index)
+        function hapusData(index) {
+            if (confirm("Apakah Anda yakin ingin menghapus data pendaftaran ini?")) {
+                const data = getData();
+                data.splice(index, 1); // Hapus 1 data pada index tersebut
+                saveData(data);        // Simpan perubahan
+                renderHistory();       // Update tampilan tabel
+            }
+        }
+
+        // Fungsi untuk mengedit data (Mengembalikan data ke form)
+        function editData(index) {
+            const data = getData();
+            const m = data[index];
+
+            // Isi kembali kotak input form dengan data yang akan diedit
+            nama.value = m.nama;
+            nim.value = m.nim;
+            email.value = m.email;
+            password.value = m.password;
+            tgl_lahir.value = m.tgl_lahir;
+            gender.value = m.gender;
+            jurusan1.value = m.jurusan1;
+            kodepos.value = m.kodepos;
+            agama.value = m.agama;
+            
+            // Centang otomatis checkbox saat edit
+            document.getElementById("setuju").checked = true;
+
+            // Hapus data lama dari memori agar tidak duplikat saat disimpan kembali
+            data.splice(index, 1);
+            saveData(data);
+
+            // Pindah kembali ke halaman form
+            historyPage.classList.add("hidden");
+            formPage.classList.remove("hidden");
+        }
+    </script>
+
+</body>
+</html>
